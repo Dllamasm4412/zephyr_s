@@ -1,0 +1,45 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    # Platform-independent tests: protocol, processing, recording/replay, CLI, v0.6 equivalence.
+    # No Bluetooth hardware and no LSL network; pylsl is replaced by a fake in tests.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python: ["3.11", "3.12"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+      - name: Tests
+        run: python -m pytest -rs
+
+  macos-bindings:
+    # Confirms the macOS extra installs and the IOBluetooth bindings import. Does not open Bluetooth.
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[macos,dev]"
+          python -c "import IOBluetooth, Foundation; from zephyr import bluetooth_macos; print('IOBluetooth bindings OK')"
+          zephyr --version

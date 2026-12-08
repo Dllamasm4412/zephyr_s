@@ -1,0 +1,29 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+
+# Physiological data and device captures: never commit
+recordings/
+captures/
+*.xdf
+*.bin
+# Private test fixtures (e.g. historical personal ECG capture)
+tests/fixtures/private/
+
+# Local configuration and secrets (config.example.toml stays tracked)
+.env
+.env.*
+config.local.*

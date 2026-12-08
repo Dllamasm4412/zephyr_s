@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zephyr-bioharness"
+version = "0.7.0"
+description = "Zephyr BioHarness 3 acquisition on macOS (native IOBluetooth RFCOMM) with Lab Streaming Layer, recording and offline replay. Research software."
+readme = "README.md"
+requires-python = ">=3.11"
+# SPDX expression intentionally not set: GPL-2.0-only vs -or-later is an open owner decision (docs/LICENSE_AUDIT.md).
+license-files = ["COPYING"]
+authors = [{ name = "DanielLL" }]  # TODO(owner): full name as you want it credited
+classifiers = [
+    "Programming Language :: Python :: 3.11",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+    "Operating System :: MacOS",
+]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "pylsl>=1.16",
+    "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+macos = ["pyobjc-framework-IOBluetooth>=10; sys_platform == 'darwin'"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+zephyr = "zephyr.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Import from src/ directly: robust even when an editable-install .pth is skipped
+# (macOS iCloud Desktop sync sets the hidden flag on files inside .venv; see README).
+pythonpath = ["src"]

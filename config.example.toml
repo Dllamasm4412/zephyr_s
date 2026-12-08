@@ -1,0 +1,5 @@
+# Copy to config.local.toml (git-ignored) and fill in your own device.
+# `zephyr discover` lists paired devices and their addresses.
+[device]
+address = "00:00:00:00:00:00"   # placeholder; replace with your BioHarness address
+# serial = "BHT000000"          # optional; default is taken from the paired device name ("BH <serial>")
